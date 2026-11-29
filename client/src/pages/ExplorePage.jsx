@@ -33,12 +33,13 @@ export default function ExplorePage() {
       if (search.trim()) params.search = search.trim();
       if (language !== "all") params.language = language;
 
-      const { data } = await api.get("/projects/explore", { params });
-      setProjects(data);
+  const { data } = await api.get("/projects/explore", { params });
+      const list = Array.isArray(data) ? data : data?.projects || [];
+      setProjects(list);
 
       // Seed likeCounts from API response
       const counts = {};
-      data.forEach((p) => { counts[p._id] = p.likesCount ?? 0; });
+      list.forEach((p) => { counts[p._id] = p.likesCount ?? 0; });
       setLikeCounts(counts);
     } catch (err) {
       console.error("Failed to load public projects:", err.message);
